@@ -1,25 +1,34 @@
-# ULEAM Capacitaciones — prototipo organizado
+# ULEAM Capacitaciones (React + Supabase)
 
-## Estructura
-- `index.html`: estructura de las pantallas, formularios y modales.
-- `css/styles.css`: estilos personalizados y scrollbar.
-- `js/tailwind-config.js`: colores y tipografía personalizados de Tailwind.
-- `js/state.js`: datos iniciales, estado global y persistencia con `localStorage`.
-- `js/auth.js`: inicio de sesión de demostración, recuperación y cierre de sesión.
-- `js/navigation.js`: navegación entre vistas.
-- `js/student.js`: catálogo, cursos del estudiante e inscripción.
-- `js/classroom.js`: aula virtual, lecciones, cuestionarios y certificado de demostración.
-- `js/instructor.js`: panel del instructor y borradores.
-- `js/admin.js`: panel administrativo, cursos, aprobaciones y usuarios.
-- `js/course-editor.js`: editor de cursos, módulos y elementos.
-- `js/profile-notifications.js`: perfil, notificaciones y participantes.
-- `js/main.js`: inicialización.
+Plataforma de capacitaciones en línea de la Universidad Laica Eloy Alfaro de Manabí, con tres roles reales: **estudiante**, **instructor** y **administrador**.
 
-## Ejecutar
-Abre `index.html` en un navegador. Se requiere conexión a Internet para cargar Tailwind CSS, Font Awesome, Google Fonts y las imágenes externas utilizadas por el prototipo. También puedes servir esta carpeta con una extensión como Live Server.
+## Tecnologías
+React 19 · Vite · React Router (`HashRouter`) · Tailwind CSS · Supabase (Auth, PostgreSQL y Storage, plan gratuito) · Font Awesome e Inter instalados por npm · Vitest.
 
-## Accesos rápidos de demostración
-En la pantalla de inicio de sesión usa los botones Estudiante, Instructor o Admin.
+## Configuración inicial
+1. Instala las dependencias:
+   ```bash
+   npm install
+   ```
+2. Crea un archivo `.env` a partir de `.env.example` con tus credenciales de Supabase:
+   ```env
+   VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+   VITE_SUPABASE_ANON_KEY=tu-clave-anon-publica
+   ```
+3. Configura la base de datos, políticas RLS, buckets de almacenamiento y tu primer administrador siguiendo [SUPABASE_SETUP.md](./SUPABASE_SETUP.md).
 
-## Importante
-Esta reorganización mantiene la arquitectura original de prototipo: datos de ejemplo y `localStorage` en el navegador. No es todavía un sistema de autenticación seguro ni una plataforma multiusuario conectada a una base de datos. La recuperación de contraseña y el certificado son demostrativos. Para producción, estas funciones deben implementarse en un backend con autorización por rol.
+## Comandos
+```bash
+npm run dev       # desarrollo en http://localhost:5173
+npm run build     # genera la carpeta dist/ lista para publicar
+npm run preview   # sirve dist/ localmente
+npm test          # pruebas unitarias de validaciones y archivos
+```
+
+## Estructura (`src/`)
+- `pages/student`, `pages/instructor`, `pages/admin`, `pages/shared`: pantallas por rol y comunes (login, aula, editor de cursos).
+- `components/`: Header, Footer, Modal, Field, perfil, creación de usuarios, notificaciones, etc.
+- `context/`: estado global conectado a Supabase (`AppContext`) y avisos (`ToastContext`).
+- `services/`: cliente de Supabase (`supabase.js`), consultas/mutaciones (`supabaseDb.js`), subida de archivos (`supabaseStorage.js`) y servicio de países (`countries.js`).
+- `validation/`: reglas, esquemas de formularios y validación de videos/archivos/enlaces (`files.js`).
+- `supabase/schema.sql`: script completo de tablas, triggers, RLS y buckets de Storage.
