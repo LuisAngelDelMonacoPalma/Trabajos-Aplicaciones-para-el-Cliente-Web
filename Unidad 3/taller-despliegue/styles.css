@@ -1,0 +1,139 @@
+:root {
+  --color-primario: #2563eb;
+  --color-primario-hover: #1d4ed8;
+  --color-fondo: #f1f5f9;
+  --color-tarjeta: #ffffff;
+  --color-texto: #1e293b;
+  --color-secundario: #64748b;
+  --color-peligro: #dc2626;
+  --borde-suave: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  padding: 24px 16px;
+}
+
+.contenedor {
+  max-width: 520px;
+  margin: 0 auto;
+  background-color: var(--color-tarjeta);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.encabezado {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.encabezado h1 {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.encabezado p {
+  color: var(--color-secundario);
+  font-size: 0.95rem;
+}
+
+.formulario {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.formulario input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--borde-suave);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.formulario input:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.formulario button {
+  padding: 10px 16px;
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formulario button:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.error {
+  color: var(--color-peligro);
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+}
+
+.oculto {
+  display: none;
+}
+
+.lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-tarea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--borde-suave);
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.item-tarea span {
+  cursor: pointer;
+  flex: 1;
+  word-break: break-word;
+}
+
+.item-tarea.completada span {
+  text-decoration: line-through;
+  color: var(--color-secundario);
+}
+
+.btn-eliminar {
+  background: transparent;
+  border: none;
+  color: var(--color-peligro);
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-left: 8px;
+  border-radius: 4px;
+}
+
+.btn-eliminar:hover {
+  background-color: #fee2e2;
+}
+
+@media (max-width: 480px) {
+  .formulario {
+    flex-direction: column;
+  }
+}
